@@ -135,8 +135,7 @@ nav a[aria-current="page"] {
 /* #hero → usamos id porque solo existe UNA vez, en una sola página.
    background con 3 capas (de arriba a abajo):
      1) linear-gradient: velo oscuro semitransparente para que el texto se lea
-     2) la foto (la ruta sale de /style, por eso ../assets/)
-     3) #6d7378: color de respaldo si la foto no carga
+     2) #6d7378: color de respaldo si la foto no carga
    center / cover → la foto cubre toda la caja, centrada */
 #hero {
     height: 400px;

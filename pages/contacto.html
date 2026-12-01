@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diseño Multimedia - Contacto</title>
+  <!-- Dentro de pages/: subimos una carpeta (../) para llegar a style/ -->
+  <link rel="stylesheet" href="../style/style.css">
+</head>
+<body>
+
+  <!--  ENCABEZADO  -->
+  <header>
+    <div class="contenedor">
+      <h1>Diseño <span>Multimedia</span></h1>
+      <nav>
+        <ul>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <!-- Página actual -->
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!--  BANNER DE SUSCRIPCIÓN  -->
+  <section id="boletin">
+    <div class="contenedor">
+      <h2>Subscríbete a nuestro boletín</h2>
+      <form>
+        <input type="email" placeholder="Ingrese el Email...">
+        <input type="submit" value="Suscribirse">
+      </form>
+    </div>
+  </section>
+
+  <!--  CONTENIDO  -->
+  <main class="contenedor">
+
+    <!-- Columna izquierda: formulario de contacto -->
+    <section>
+      <h2>Contacto</h2>
+
+      <form>
+        <!-- Cada <label for="x"> se conecta con el campo que tiene id="x".
+             Al hacer clic en la etiqueta, el cursor entra en ese campo. -->
+
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" placeholder="Ingresa tu nombre">
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Ingresa tu email">
+
+        <!-- type="tel": en celulares abre el teclado numérico -->
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" placeholder="Ingresa tu teléfono">
+
+        <label for="celular">Celular</label>
+        <input type="tel" id="celular" placeholder="Ingresa tu celular">
+
+        <!-- <textarea>: campo de texto de varias líneas -->
+        <label for="mensaje">Mensaje</label>
+        <textarea id="mensaje"></textarea>
+
+        <input type="submit" value="Enviar">
+      </form>
+    </section>
+
+    <!-- Columna derecha: cuadro "Que hacemos" + mapa -->
+    <aside>
+      <div>
+        <h3>Que hacemos</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec varius auctor lacus nec feugiat. Phasellus sit amet ex ipsum. Praesent pharetra tincidunt tempor. Etiam velit eros, dapibus eget porta in, lacinia et magna</p>
+      </div>
+      <!-- Imagen del mapa (captura de Google Maps) -->
+      <img src="../assets/images/mapaGoogle.png" alt="Mapa con la ubicación de la empresa">
+    </aside>
+
+  </main>
+
+  <!--  PIE DE PÁGINA  -->
+  <footer>
+    <p>Graphel Desarrollo Web, Copyright © 2017</p>
+  </footer>
+
+</body>
+</html>
