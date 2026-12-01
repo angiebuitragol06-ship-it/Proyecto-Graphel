@@ -1,0 +1,374 @@
+/* =====================================================
+   style.css  -  UNA SOLA hoja de estilos para TODO el sitio
+
+   Idea clave: casi no usamos clases. Le damos estilo a las
+   ETIQUETAS (header, nav, main, aside, footer...) y, cuando
+   hace falta ser más específico, usamos selectores como:
+
+     main > section   → "section que es hijo directo de main"
+     header h1        → "h1 que está dentro de header"
+     #boletin         → el elemento con id="boletin" (único en la página)
+
+   Lo único con clase:  .contenedor  (centra el contenido)
+
+   ÍNDICE
+   1. Reset y base
+   2. Contenedor
+   3. Header y menú
+   4. Hero (solo Inicio)
+   5. Banner de suscripción
+   6. Contenido principal (main) y barra lateral (aside)
+   7. Inicio: 3 columnas
+   8. Nosotros
+   9. Servicios
+   10. Contacto (formulario y mapa)
+   11. Footer
+   ===================================================== */
+
+
+/* ---------- 1. RESET Y BASE ---------- */
+
+/* El * selecciona TODOS los elementos.
+   - margin/padding en 0: quita los espacios que el navegador pone por defecto.
+   - box-sizing: border-box: el ancho (width) ya incluye padding y borde,
+     así una caja de width:100% nunca se sale de su contenedor. */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Tipografía y color de fondo gris claro de todo el sitio */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f3f3;
+    color: #000;
+}
+
+/* Quita el subrayado de los enlaces */
+a {
+    text-decoration: none;
+}
+
+/* Quita las viñetas de las listas (las usamos para el menú) */
+ul {
+    list-style: none;
+}
+
+/* Las imágenes se comportan como bloque y nunca superan el ancho de su caja */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* ---------- 2. CONTENEDOR ---------- */
+
+/* ÚNICA CLASE del proyecto. Centra el contenido y limita su ancho a 1080px.
+   El fondo (oscuro, azul...) ocupa toda la pantalla, pero el contenido
+   queda centrado dentro de este contenedor.
+   margin: 0 auto  →  márgenes laterales automáticos = centrado. */
+.contenedor {
+    width: 90%;
+    max-width: 1080px;
+    margin: 0 auto;
+}
+
+
+/* ---------- 3. HEADER Y MENÚ ---------- */
+
+/* Franja oscura de arriba con la línea azul inferior */
+header {
+    background: #23292e;
+    border-bottom: 5px solid #1294d6;
+}
+
+/* FLEXBOX: pone logo y menú en una fila.
+   - justify-content: space-between → logo a la izquierda, menú a la derecha
+   - align-items: center → ambos centrados verticalmente */
+header .contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+}
+
+/* Logo "Diseño Multimedia" */
+header h1 {
+    color: #fff;
+    font-size: 30px;
+}
+
+/* La palabra dentro de <span> va en azul */
+header h1 span {
+    color: #1294d6;
+}
+
+/* La lista del menú también usa flex para ponerse en horizontal.
+   gap: separación entre cada enlace */
+nav ul {
+    display: flex;
+    gap: 40px;
+}
+
+/* Enlaces del menú: blancos y en mayúsculas */
+nav a {
+    color: #fff;
+    text-transform: uppercase;
+}
+
+/* Azul al pasar el mouse, y para la página actual.
+   a[aria-current="page"] es un atributo HTML que indica "esta es la página
+   donde estás". Así no necesitamos inventar una clase como .activo. */
+nav a:hover,
+nav a[aria-current="page"] {
+    color: #1294d6;
+}
+
+nav a[aria-current="page"] {
+    font-weight: bold;
+}
+
+
+/* ---------- 4. HERO (solo en index.html) ---------- */
+
+/* #hero → usamos id porque solo existe UNA vez, en una sola página.
+   background con 3 capas (de arriba a abajo):
+     1) linear-gradient: velo oscuro semitransparente para que el texto se lea
+     2) la foto (la ruta sale de /style, por eso ../assets/)
+     3) #6d7378: color de respaldo si la foto no carga
+   center / cover → la foto cubre toda la caja, centrada */
+#hero {
+    height: 400px;
+    background:
+        linear-gradient(rgba(35, 41, 46, 0.45), rgba(35, 41, 46, 0.45)),
+        url("../assets/images/cabecera.jpg") center / cover no-repeat,
+        #6d7378;
+    color: #fff;
+    text-align: center;
+    padding-top: 100px;
+}
+
+#hero h2 {
+    font-size: 56px;
+    margin-bottom: 25px;
+}
+
+#hero p {
+    font-size: 20px;
+    width: 72%;
+    /* el texto no ocupa todo el ancho, se parte en 2 líneas como en el diseño */
+    margin: 0 auto;
+    /* centra el párrafo dentro del hero */
+}
+
+
+/* ---------- 5. BANNER DE SUSCRIPCIÓN ---------- */
+
+/* Franja oscura "Subscríbete a nuestro boletín" (aparece en las 4 páginas) */
+#boletin {
+    background: #23292e;
+}
+
+/* Título a la izquierda, formulario a la derecha (flex otra vez) */
+#boletin .contenedor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 93px;
+}
+
+#boletin h2 {
+    color: #fff;
+    font-size: 24px;
+    padding-left: 12px;
+}
+
+/* El formulario del banner: campo de email y botón en fila */
+#boletin form {
+    display: flex;
+    align-items: center;
+}
+
+#boletin input[type="email"] {
+    width: 260px;
+    height: 35px;
+    padding: 0 5px;
+    border: 1px solid #ccc;
+}
+
+#boletin input[type="submit"] {
+    height: 38px;
+    padding: 0 20px;
+}
+
+/* Estilo BASE de todos los botones de enviar del sitio (naranja).
+   Cada formulario luego ajusta su tamaño. */
+input[type="submit"] {
+    background: #e8491d;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+}
+
+
+/* ---------- 6. MAIN Y ASIDE (estructura de 2 columnas) ---------- */
+
+/* <main class="contenedor"> es la fila que contiene las columnas.
+   - flex: columnas una al lado de otra
+   - space-between: una pegada a cada borde
+   - align-items: flex-start: cada columna mide lo que mide su contenido
+     (si no, la caja oscura se estiraría hasta igualar la altura de la izquierda) */
+main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 0;
+}
+
+/* Columna izquierda: el contenido de cada página (Nosotros, Servicios, Contacto).
+   ">" significa hijo DIRECTO, así no afecta a otras <section> más adentro. */
+main>section {
+    width: 65%;
+}
+
+/* Título de la página: "Nosotros", "Servicios", "Contacto" */
+main>section h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+/* Párrafos de la columna izquierda */
+main>section p {
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+/* Columna derecha */
+aside {
+    width: 30%;
+}
+
+/* Cuadro oscuro "Que hacemos" (el <div> dentro del aside) */
+aside>div {
+    background: #36424a;
+    color: #fff;
+    padding: 30px 15px;
+    line-height: 1.2;
+}
+
+aside h3 {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+
+/* ---------- 7. INICIO: 3 columnas (HTML5, CSS3, Diseño) ---------- */
+
+/* En el inicio, el <main> contiene 3 <article>.
+   flex: 1 → cada uno ocupa la misma parte del ancho = 3 columnas iguales */
+main>article {
+    flex: 1;
+    padding: 30px 40px 25px;
+    text-align: center;
+}
+
+/* Íconos centrados (margin auto en los lados) */
+main>article img {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 20px;
+}
+
+main>article h3 {
+    margin-bottom: 25px;
+}
+
+
+/* ---------- 8. NOSOTROS ---------- */
+
+/* <blockquote> es el párrafo con fondo oscuro de esta página */
+blockquote {
+    background: #36424a;
+    color: #fff;
+    padding: 15px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+}
+
+/* Foto de la laptop. object-fit: cover la recorta para llenar la caja
+   sin deformarse. */
+main>section>img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+
+/* ---------- 9. SERVICIOS ---------- */
+
+/* Cada servicio es un <article> dentro de la <section>:
+   tarjeta gris con borde. (Distinto de main > article del Inicio.) */
+section>article {
+    background: #e6e6e6;
+    border: 1px solid #ccc;
+    padding: 30px 20px 20px;
+    margin-bottom: 5px;
+}
+
+section>article h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+
+/* ---------- 10. CONTACTO ---------- */
+
+/* Cada etiqueta (Nombre, Email...) en su propia línea, encima de su campo */
+main form label {
+    display: block;
+}
+
+/* Todos los campos de texto y el área de mensaje ocupan el 100% del ancho */
+main form input,
+main form textarea {
+    display: block;
+    width: 100%;
+    height: 39px;
+    padding: 0 5px;
+    border: 1px solid #666;
+}
+
+/* El mensaje es más alto; resize: vertical solo deja agrandarlo hacia abajo */
+main form textarea {
+    height: 126px;
+    padding: 5px;
+    resize: vertical;
+}
+
+/* Botón "Enviar" (hereda el naranja del estilo base de input[type="submit"]) */
+main form input[type="submit"] {
+    height: 35px;
+    margin-top: 8px;
+    border: 1px solid #999;
+}
+
+/* Imagen del mapa debajo del cuadro "Que hacemos" */
+aside img {
+    width: 100%;
+    height: 255px;
+    object-fit: cover;
+    margin-top: 10px;
+}
+
+
+/* ---------- 11. FOOTER ---------- */
+
+/* Franja azul inferior con el copyright centrado */
+footer {
+    background: #1294d6;
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+    padding: 35px 0 40px;
+}
